@@ -1,0 +1,193 @@
+// ---------- lipstick drawings on the mirror, mud prints, shoes, flowers, a letter ----------
+const RED = '#D4123F', RED2 = '#FF6A86';
+const lip = (key: string, draw: (g: CanvasRenderingContext2D) => void) => paint('lip' + key, 256, 256, (g) => {
+  g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = RED; g.fillStyle = RED; g.lineWidth = 15; draw(g);
+}, [1, 1], true);
+const heartTex = () => lip('heart', (g) => { g.beginPath(); g.moveTo(128, 214); g.bezierCurveTo(14, 140, 44, 38, 104, 58); g.bezierCurveTo(124, 64, 128, 86, 128, 92); g.bezierCurveTo(128, 86, 134, 62, 156, 58); g.bezierCurveTo(214, 40, 242, 140, 128, 214); g.stroke(); g.strokeStyle = RED2; g.lineWidth = 4; g.beginPath(); g.moveTo(68, 80); g.quadraticCurveTo(50, 98, 56, 124); g.stroke(); });
+const catTex = () => lip('cat', (g) => {
+  g.beginPath(); g.ellipse(124, 150, 70, 62, 0.08, 0, 7); g.stroke();
+  g.beginPath(); g.moveTo(68, 112); g.lineTo(62, 50); g.lineTo(108, 92); g.stroke();
+  g.beginPath(); g.moveTo(166, 98); g.lineTo(206, 24); g.lineTo(192, 124); g.stroke();
+  g.lineWidth = 8; g.beginPath(); g.arc(98, 144, 5, 0, 7); g.fill(); g.beginPath(); g.arc(152, 138, 5, 0, 7); g.fill();
+  g.beginPath(); g.moveTo(118, 160); g.lineTo(132, 158); g.lineTo(126, 170); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(126, 170); g.quadraticCurveTo(110, 190, 96, 178); g.moveTo(126, 170); g.quadraticCurveTo(142, 192, 158, 176); g.stroke();
+  g.lineWidth = 5; for (const [a, b] of [[-1, -10], [-6, 8], [-2, 24]] as [number, number][]) { g.beginPath(); g.moveTo(70, 166); g.lineTo(18 + a, 166 + b); g.stroke(); g.beginPath(); g.moveTo(180, 160); g.lineTo(236 - a, 160 + b); g.stroke(); }
+});
+const portraitTex = () => lip('portrait', (g) => {
+  g.lineWidth = 11; g.beginPath(); g.ellipse(128, 128, 58, 74, 0.06, 0, 7); g.stroke();
+  g.lineWidth = 8; for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(78 + i * 15, 70); g.lineTo(70 + i * 17 + (i % 2 ? 8 : -8), 18 + (i % 3) * 10); g.lineTo(84 + i * 15, 52); g.stroke(); }
+  g.lineWidth = 6; g.beginPath(); g.arc(106, 120, 17, 0, 7); g.stroke(); g.beginPath(); g.arc(150, 126, 17, 0, 7); g.stroke(); g.beginPath(); g.moveTo(123, 122); g.lineTo(133, 124); g.stroke();
+  g.beginPath(); g.arc(106, 122, 4, 0, 7); g.fill(); g.beginPath(); g.arc(152, 128, 7, 0, 7); g.fill();
+  g.beginPath(); g.moveTo(130, 134); g.lineTo(124, 156); g.lineTo(136, 158); g.stroke();
+  g.lineWidth = 9; g.beginPath(); g.moveTo(92, 176); g.quadraticCurveTo(124, 204, 166, 168); g.stroke();
+  g.lineWidth = 3; g.font = '700 34px "Segoe Print","Bradley Hand","Comic Sans MS",cursive'; g.textAlign = 'center'; g.fillText('(you)', 128, 236, 120);
+});
+const kissTex = () => lip('kiss', (g) => { g.beginPath(); g.moveTo(40, 128); g.bezierCurveTo(70, 70, 112, 84, 128, 100); g.bezierCurveTo(144, 84, 186, 70, 216, 128); g.bezierCurveTo(186, 196, 70, 196, 40, 128); g.fill(); g.strokeStyle = '#7A0C28'; g.lineWidth = 5; g.beginPath(); g.moveTo(44, 128); g.quadraticCurveTo(128, 146, 212, 128); g.stroke(); });
+const Lipstick: React.FC<{ t: number }> = ({ t }) => {
+  const X = ROOM.x1 - 0.016;
+  const items: [number, number, number, number, number, THREE.Texture, number][] = [
+    [2.0, -0.2, 0.16, 0.0, -9, kissTex(), 0.04], [1.85, 0.3, 0.38, 0.05, T.heart - 0.4, heartTex(), 0.3], [1.5, -0.1, 0.36, 0.06, T.cat - 0.4, catTex(), 0.3], [1.3, 0.44, 0.42, -0.04, T.portrait - 0.45, portraitTex(), 0.3]];
+  return <group>{items.map(([y, z, w, r, a, tex, d], i) => { const k = sprog(t, a, a + d); return k < 0.01 ? null :
+    <mesh key={i} position={[X, y, z]} rotation={[r, -Math.PI / 2, 0]} scale={[k, k, 1]}><planeGeometry args={[w, w]} /><meshStandardMaterial map={tex} transparent roughness={0.25} depthWrite={false} polygonOffset polygonOffsetFactor={-2} /></mesh>; })}</group>;
+};
+const printTex = () => paint('print', 64, 128, (g) => {
+  g.fillStyle = '#3B2414'; g.beginPath(); g.ellipse(32, 38, 21, 28, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(32, 100, 16, 20, 0, 0, 7); g.fill(); g.fillRect(20, 60, 24, 24);
+  for (let i = 0; i < 14; i++) { g.beginPath(); g.arc(8 + rnd(i) * 48, 4 + rnd(i + 3) * 120, 1.5 + rnd(i + 5) * 3, 0, 7); g.fill(); }
+}, [1, 1], true);
+const BATH_PRINTS: V3[] = Array.from({ length: 9 }, (_, k) => [0.35 - (k / 8) * 0.17 + (k % 2 ? 0.09 : -0.09), 2.45 - k * 0.2, (rnd(k) - 0.5) * 0.3]);
+const HALL_PRINTS: V3[] = Array.from({ length: 9 }, (_, k) => [0.35 + (k % 2 ? 0.1 : -0.1), 2.8 + k * 0.32, (rnd(k + 9) - 0.5) * 0.3]);
+const LANE_PRINTS: V3[] = Array.from({ length: 31 }, (_, k) => [SX + 0.15 + (k % 2 ? 0.1 : -0.1), 3.2 - k * 0.7, (rnd(k + 20) - 0.5) * 0.3]);
+const Prints: React.FC<{ pts: V3[]; y: number; spin: number }> = ({ pts, y, spin }) => <group>{pts.map(([x, z, j], i) =>
+  <mesh key={i} position={[x, y, z]} rotation={[-Math.PI / 2, 0, spin + j]} renderOrder={1}><planeGeometry args={[0.15, 0.3]} /><meshStandardMaterial map={printTex()} transparent roughness={1} depthWrite={false} polygonOffset polygonOffsetFactor={-2} /></mesh>)}</group>;
+const Shoe: React.FC<{ p: V3; yaw: number }> = ({ p, yaw }) => (
+  <group position={p} rotation={[0, yaw, 0]}>
+    <Box p={[0, 0.03, 0]} s={[0.105, 0.06, 0.28]} c="#E8E4DA" r={0.8} />
+    <Box p={[0, 0.085, -0.035]} s={[0.1, 0.07, 0.19]} c="#2E4A8A" r={0.85} />
+    <Box p={[0, 0.075, 0.09]} s={[0.095, 0.055, 0.1]} c="#35549A" r={0.85} />
+    <Box p={[0, 0.115, -0.09]} s={[0.07, 0.03, 0.07]} c="#1A1A22" r={0.9} />
+    <Box p={[0, 0.03, 0.05]} s={[0.112, 0.05, 0.17]} c="#4A2E1A" r={1} />
+    {[[0.03, 0.09, 0.12], [-0.03, 0.07, 0.04], [0.02, 0.1, -0.02], [-0.02, 0.06, 0.15]].map(([x, yy, z], i) => <mesh key={i} position={[x, yy, z]}><sphereGeometry args={[0.02 + 0.008 * (i % 2), 8, 6]} /><meshStandardMaterial color="#4A2E1A" roughness={1} /></mesh>)}
+    <Contact p={[0, 0, 0]} w={0.4} d={0.5} />
+  </group>
+);
+const Marigolds: React.FC<{ p: V3; n: number }> = ({ p, n }) => <group position={p}>
+  {Array.from({ length: n }, (_, i) => { const a = (i / n) * 6.28, r = 0.04 + rnd(i) * 0.09; return <group key={i}>
+    <mesh position={[Math.cos(a) * r, 0.048, Math.sin(a) * r]}><sphereGeometry args={[0.05, 12, 10]} /><meshStandardMaterial color={['#FF9A1A', '#FFC020', '#FF7A10'][i % 3]} roughness={0.7} /></mesh>
+    <mesh position={[Math.cos(a) * (r + 0.07), 0.014, Math.sin(a) * (r + 0.07)]} rotation={[Math.PI / 2, 0, a]}><capsuleGeometry args={[0.006, 0.14, 4, 6]} /><meshStandardMaterial color="#3C7A34" roughness={0.8} /></mesh></group>; })}
+  <Contact p={[0, 0, 0]} w={0.5} d={0.45} />
+</group>;
+const letterTex = () => paint('letter', 256, 320, (g) => {
+  g.fillStyle = '#F4EBD0'; g.fillRect(0, 0, 256, 320); grime(g, 256, 320, 14, '#A08860', 4, 22);
+  g.strokeStyle = 'rgba(60,90,140,0.25)'; g.lineWidth = 1; for (let y = 62; y < 300; y += 34) { g.beginPath(); g.moveTo(14, y); g.lineTo(242, y); g.stroke(); }
+  g.fillStyle = '#1B2A5A'; g.font = '700 32px "Segoe Print","Bradley Hand","Comic Sans MS",cursive'; g.textAlign = 'left';
+  g.fillText('Meera,', 22, 56, 200); g.fillText('you were right', 22, 100, 220); g.fillText('about the chai.', 22, 134, 220); g.fillText('Sleep well.', 22, 190, 200); g.fillText('- Aarav', 120, 262, 120);
+});
+const Letter: React.FC = () => <mesh position={[-0.62, 0.014, -1.28]} rotation={[-Math.PI / 2, 0, 0.07]}><planeGeometry args={[0.3, 0.375]} /><meshStandardMaterial map={letterTex()} roughness={0.9} /></mesh>;
+const Bolt: React.FC<{ t: number }> = ({ t }) => {
+  const k = boltSlide(t), z = ROOM.z1 - 0.045, cx = DOOR.x1 - 0.3 + 0.13 * k;
+  return <group>
+    <Box p={[cx, 1.25, z]} s={[0.24, 0.03, 0.03]} c="#B8BEC6" m={0.9} r={0.3} cast={false} />
+    <Box p={[cx + (k > 0.5 ? 0 : 0.06), 1.25, z - 0.025]} s={[0.025, 0.05, 0.03]} c="#1A1A22" cast={false} />
+    {[DOOR.x1 - 0.42, DOOR.x1 - 0.2].map((x) => <Box key={x} p={[x, 1.25, z + 0.005]} s={[0.05, 0.07, 0.025]} c="#8E979E" m={0.85} r={0.4} cast={false} />)}
+    <Box p={[DOOR.x1 + 0.035, 1.25, z - 0.005]} s={[0.055, 0.08, 0.04]} c="#8E979E" m={0.85} r={0.4} cast={false} />
+  </group>;
+};
+
+// ---------- the kitchen ----------
+const Kitchen: React.FC<{ t: number }> = ({ t }) => {
+  const X = SETX.kitchen, { w, d, h } = KITCHEN, n = shotNo(t), burned = clamp((t - T.burned + 0.3) / 0.5);
+  const smokeK = n === 3 ? 0.15 + 0.5 * burned : n === 4 ? 0.7 + 0.3 * burned : 0;
+  return <group>
+    <Box p={[X, -0.06, 0]} s={[w, 0.12, d]} map={mosaic([3, 3])} r={0.3} name="kitchenFloor" cast={false} />
+    <Box p={[X, h + 0.06, 0]} s={[w, 0.12, d]} c="#6A5A58" cast={false} />
+    <Box p={[X, h / 2, -d / 2 - 0.06]} s={[w, h, 0.12]} map={distemper([2, 1])} c="#E8B070" />
+    <Box p={[X, 1.2, -d / 2 + 0.005]} s={[w - 0.02, 0.62, 0.03]} map={tileTex([6, 1])} r={0.3} />
+    <Box p={[X, h / 2, d / 2 + 0.06]} s={[w, h, 0.12]} map={distemper([2, 1])} c="#C8905A" />
+    <Box p={[X - w / 2 - 0.06, h / 2, 0]} s={[0.12, h, d]} map={distemper([2, 1])} c="#E8B070" />
+    <Box p={[X + w / 2 + 0.06, h / 2, 0]} s={[0.12, h, d]} map={distemper([2, 1])} c="#D89A60" />
+    {/* window */}
+    <Box p={[X - w / 2 + 0.02, 1.7, -0.2]} s={[0.05, 0.9, 1.1]} c="#FFD9A0" e="#FFB45A" ei={3.2} cast={false} />
+    {[0, 1, 2, 3].map((i) => <Box key={i} p={[X - w / 2 + 0.07, 1.4 + i * 0.2, -0.2]} s={[0.07, 0.025, 1.1]} c="#3A4450" />)}
+    {/* counter, stove, pan */}
+    <Box p={[X, 0.45, -1.7]} s={[3.0, 0.9, 0.6]} map={wood('#7A5A3A')} r={0.6} />
+    <Box p={[X, 0.925, -1.7]} s={[3.04, 0.05, 0.64]} c="#D8CFC0" r={0.35} />
+    <Box p={[X + 0.7, 0.96, -1.7]} s={[0.6, 0.03, 0.5]} c="#2A2E36" m={0.7} r={0.35} />
+    <mesh position={[X + 0.7, 0.985, -1.7]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.11, 0.014, 6, 24]} /><meshStandardMaterial color="#5CB8FF" emissive="#5CB8FF" emissiveIntensity={3 + burned * 2} /></mesh>
+    <Cyl p={[X + 0.7, 1.04, -1.7]} a={[0.17, 0.15, 0.07]} c="#1A1A1E" m={0.7} r={0.4} open />
+    <Cyl p={[X + 0.7, 1.062, -1.7]} a={[0.15, 0.15, 0.012]} c={burned > 0.5 ? '#150A06' : '#8A5A2A'} r={0.9} />
+    <Box p={[X + 0.97, 1.05, -1.7]} s={[0.24, 0.025, 0.04]} c="#1A1A1E" m={0.6} />
+    <Cyl p={[X - 0.7, 1.08, -1.7]} a={[0.1, 0.12, 0.26]} c="#C9CED6" m={0.9} r={0.25} />
+    <Cyl p={[X - 0.7, 1.24, -1.7]} a={[0.025, 0.025, 0.05]} c="#2A2A30" />
+    <Cyl p={[X - 0.25, 1.0, -1.72]} a={[0.07, 0.065, 0.1]} c="#2E7AC8" r={0.4} />
+    <Cyl p={[X - 1.05, 1.0, -1.72]} a={[0.06, 0.06, 0.12]} c="#C8323E" r={0.4} />
+    {/* shelf with jars */}
+    <Box p={[X, 1.78, -1.9]} s={[2.2, 0.04, 0.2]} map={wood('#6A4A2A')} />
+    {Array.from({ length: 10 }, (_, i) => <Cyl key={i} p={[X - 0.95 + i * 0.21, 1.88, -1.9]} a={[0.05, 0.05, 0.14 + rnd(i) * 0.05]} c={['#C8323E', '#E0A82A', '#3A8A4A', '#9A4A2A', '#D8CFC0'][i % 5]} r={0.45} />)}
+    {/* fridge */}
+    <Box p={[X + 1.2, 0.9, -1.15]} s={[0.7, 1.8, 0.7]} c="#E8E4DA" r={0.3} />
+    {[0, 1, 2, 3].map((i) => <Box key={i} p={[X + 1.2 - 0.2 + i * 0.13, 1.35 + (i % 2) * 0.12, -0.795]} s={[0.07, 0.07, 0.02]} c={['#FF6A86', '#FFD23A', '#4AC8A0', '#6A8AFF'][i]} />)}
+    {/* hanging bulb */}
+    <Cyl p={[X + 0.1, 2.65, -0.9]} a={[0.004, 0.004, 0.3]} c="#20242A" />
+    <mesh position={[X + 0.1, 2.5, -0.9]}><sphereGeometry args={[0.055, 18, 12]} /><meshStandardMaterial color="#FFD08A" emissive="#FFD08A" emissiveIntensity={20} /></mesh>
+    <Contact p={[X + 1.2, 0, -1.15]} w={1.0} d={1.0} />
+    {smokeK > 0 && Array.from({ length: 12 }, (_, i) => { const u = (t * 0.32 + rnd(i)) % 1; return (
+      <sprite key={'k' + i} position={[X + 0.7 + (rnd(i + 2) - 0.5) * 0.22 + u * 0.35, 1.1 + u * 1.5, -1.7 + u * 0.5 + (rnd(i + 5) - 0.5) * 0.12]} scale={0.25 + u * 0.95}>
+        <spriteMaterial map={pool()} color="#6A6670" transparent opacity={0.6 * smokeK * Math.sin(u * Math.PI)} depthWrite={false} />
+      </sprite>); })}
+    <Motes t={t} c={[X, 1.4, 0]} size={[2.6, 1.8, 3]} n={90} col="#FFD08A" />
+  </group>;
+};
+
+// ---------- the balcony garden at dawn ----------
+const Balcony: React.FC<{ t: number }> = ({ t }) => {
+  const X = SETX.balcony, { w, z0, z1 } = BALC, zc = (z0 + z1) / 2, dz = z1 - z0;
+  const sky = paint('balcsky', 8, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#7A62C8'); gr.addColorStop(0.45, '#F08A7A'); gr.addColorStop(0.8, '#FFC080'); gr.addColorStop(1, '#FFD8A0'); g.fillStyle = gr; g.fillRect(0, 0, 8, 256); });
+  const pots = Array.from({ length: 9 }, (_, k) => X - 1.9 + k * 0.47);
+  return <group>
+    <Box p={[X, -0.06, zc]} s={[w, 0.12, dz]} map={concrete('#8A8078', [3, 1])} r={0.5} name="balconyFloor" cast={false} />
+    <Box p={[X, 3.06, zc]} s={[w + 0.2, 0.12, dz + 0.1]} c="#5A4A58" cast={false} />
+    <Box p={[X, 1.5, z0 - 0.06]} s={[w, 3.0, 0.12]} map={concrete('#C09070', [3, 2])} />
+    <Box p={[X + 1.35, 1.0, z0 + 0.01]} s={[0.9, 2.0, 0.05]} c="#150C1E" />
+    <Box p={[X + 1.35, 2.04, z0 + 0.02]} s={[1.0, 0.08, 0.08]} map={wood('#4E2A16')} />
+    {[-1, 1].map((s) => <Box key={s} p={[X + 1.35 + s * 0.5, 1.0, z0 + 0.02]} s={[0.07, 2.0, 0.08]} map={wood('#4E2A16')} />)}
+    <Box p={[X - w / 2 - 0.06, 1.5, zc]} s={[0.12, 3.0, dz]} map={concrete('#B08462', [1, 2])} />
+    <Box p={[X + w / 2 + 0.06, 1.5, zc]} s={[0.12, 3.0, dz]} map={concrete('#B08462', [1, 2])} />
+    {/* railing */}
+    <Box p={[X, 1.0, z1]} s={[w, 0.05, 0.07]} c="#3A3E48" m={0.7} r={0.4} />
+    <Box p={[X, 0.08, z1]} s={[w, 0.05, 0.05]} c="#3A3E48" m={0.7} r={0.4} />
+    {Array.from({ length: 30 }, (_, i) => <Box key={i} p={[X - 2.1 + i * 0.145, 0.54, z1]} s={[0.02, 0.92, 0.02]} c="#3A3E48" m={0.7} r={0.4} cast={false} />)}
+    {/* pots of marigolds */}
+    {pots.map((x, k) => <group key={k}>
+      <Cyl p={[x, 0.15, 0.72]} a={[0.15, 0.1, 0.3]} c="#B85A32" r={0.8} />
+      <Cyl p={[x, 0.3, 0.72]} a={[0.13, 0.13, 0.015]} c="#2A1A12" r={1} />
+      <mesh position={[x, 0.38, 0.72]} scale={[1, 0.55, 1]}><sphereGeometry args={[0.15, 12, 8]} /><meshStandardMaterial color="#3C7A34" roughness={0.9} /></mesh>
+      {Array.from({ length: 8 }, (_, i) => <mesh key={i} position={[x + (rnd(k * 9 + i) - 0.5) * 0.24, 0.42 + rnd(k * 9 + i + 3) * 0.12, 0.72 + (rnd(k * 9 + i + 6) - 0.5) * 0.2]}><sphereGeometry args={[0.045, 10, 8]} /><meshStandardMaterial color={['#FF9A1A', '#FFC020', '#FF7A10'][(k + i) % 3]} roughness={0.7} emissive="#FF8A10" emissiveIntensity={0.25} /></mesh>)}
+      <Contact p={[x, 0, 0.72]} w={0.5} d={0.45} />
+    </group>)}
+    {/* watering can */}
+    <Cyl p={[X - 0.95, 0.14, 0.15]} a={[0.1, 0.1, 0.28]} c="#3A8A9A" m={0.6} r={0.4} />
+    <Cyl p={[X - 0.83, 0.24, 0.15]} a={[0.012, 0.02, 0.26]} c="#3A8A9A" m={0.6} rot={[0, 0, -0.9]} />
+    <Contact p={[X - 0.95, 0, 0.15]} w={0.4} d={0.35} />
+    {/* washing line */}
+    <Cyl p={[X, 2.5, -1.3]} a={[0.004, 0.004, w - 0.2]} c="#20242A" rot={[0, 0, Math.PI / 2]} />
+    {[-1.5, -0.6, 0.4, 1.3].map((x, i) => <Box key={i} p={[X + x, 2.15, -1.3]} s={[0.4, 0.62, 0.02]} c={['#F4EBD6', '#4AC8A0', '#FF6A86', '#6A8AFF'][i]} rot={[0, 0, 0.04 * Math.sin(t * 1.2 + i)]} r={1} cast={false} />)}
+    {/* the city beyond, in dawn haze */}
+    <mesh position={[X, 18, 60]}><planeGeometry args={[220, 90]} /><meshBasicMaterial map={sky} fog={false} /></mesh>
+    <sprite position={[X - 26, 6, 58]} scale={30}><spriteMaterial map={pool()} color="#FFE0A0" transparent opacity={0.9} depthWrite={false} blending={THREE.AdditiveBlending} fog={false} /></sprite>
+    {Array.from({ length: 26 }, (_, i) => { const x = -38 + i * 3 + (rnd(i) - 0.5) * 2, hh = 6 + rnd(i + 4) * 16, z = 16 + rnd(i + 8) * 22; return <group key={i}>
+      <Box p={[X + x, hh / 2, z]} s={[2.6 + rnd(i + 2) * 2, hh, 3]} c={['#6A4A7A', '#5A4070', '#7A5A84'][i % 3]} cast={false} />
+      {rnd(i + 7) > 0.5 && <Cyl p={[X + x, hh + 0.6, z]} a={[0.7, 0.7, 1.2]} c="#4A3A54" />}
+      {Array.from({ length: 4 }, (_, k) => rnd(i * 5 + k) > 0.5 && <Box key={k} p={[X + x - 0.8 + k * 0.5, 1.5 + rnd(i + k) * (hh - 2), z - 1.52]} s={[0.25, 0.3, 0.04]} c="#FFD08A" e="#FFB45A" ei={1.5} cast={false} />)}
+    </group>; })}
+    <Motes t={t} c={[X, 1.4, 0]} size={[3.8, 2, 2.4]} n={100} col="#FFD8A0" />
+  </group>;
+};
+
+// ---------- the stairwell ----------
+const Stairs: React.FC<{ t: number }> = ({ t }) => {
+  const X = SETX.stairs, { rise, run, n, ztop, w } = STAIR, tex = concrete('#8E7A66', [1, 2]);
+  const z0 = -4.4, z1 = 3.4;
+  return <group>
+    <Box p={[X, -0.06, (z0 + ztop - n * run) / 2 - 0.1]} s={[w, 0.12, ztop - n * run - z0]} map={mosaic([2, 3])} r={0.4} name="stairFloor" cast={false} />
+    <Box p={[X, rise * n / 2, ztop + 0.7]} s={[w, rise * n, 1.4]} map={tex} />
+    {Array.from({ length: n }, (_, k) => { const y = rise * (n - 1 - k) + rise; return <group key={k}>
+      <Box p={[X, y / 2, ztop - k * run - run / 2]} s={[w, y, run]} map={tex} r={0.8} />
+      <Box p={[X, y + 0.006, ztop - k * run - run + 0.02]} s={[w, 0.014, 0.05]} c="#C8B890" />
+    </group>; })}
+    {[-1, 1].map((s) => <Box key={s} p={[X + s * (w / 2 + 0.06), 2.3, (z0 + z1) / 2]} s={[0.12, 4.6, z1 - z0]} map={concrete(s < 0 ? '#9A7A60' : '#8A7058', [3, 2])} />)}
+    <Box p={[X, 4.66, (z0 + z1) / 2]} s={[w + 0.3, 0.12, z1 - z0]} c="#4A3A48" cast={false} />
+    <Box p={[X, 2.3, z0 - 0.06]} s={[w, 4.6, 0.12]} map={concrete('#7A6A5A', [1, 2])} />
+    <Box p={[X, 1.05, z0 + 0.02]} s={[0.9, 2.1, 0.05]} map={wood('#5A301A')} />
+    <Box p={[X, 3.4, z1 + 0.06]} s={[w, 2.4, 0.12]} map={concrete('#7A6A5A', [1, 1])} />
+    {/* handrail along the left wall, posts per step */}
+    <Box p={[X - 0.85, (rise * n + 0.95 + 0.95) / 2, (ztop + ztop - n * run) / 2]} s={[0.05, 0.05, Math.hypot(n * run, rise * n)]} c="#3A3E48" m={0.7} rot={[Math.atan2(rise * n, n * run), 0, 0]} />
+    {Array.from({ length: 7 }, (_, k) => { const z = ztop - k * 2 * run, y = stairY(z) + 0.5; return <Cyl key={k} p={[X - 0.85, y, z]} a={[0.015, 0.015, 0.9]} c="#3A3E48" m={0.7} />; })}
+    {/* caged bulb, pipe, meter box */}
+    <mesh position={[X, 3.1, 0.2]}><sphereGeometry args={[0.07, 18, 12]} /><meshStandardMaterial color="#FFD27A" emissive="#FFD27A" emissiveIntensity={30} /></mesh>
+    {[0, 1, 2].map((i) => <mesh key={i} position={[X, 3.1, 0.2]} rotation={[0, (i * Math.PI) / 3, 0]}><torusGeometry args={[0.12, 0.005, 6, 28]} /><meshStandardMaterial color="#20242A" metalness={0.8} roughness={0.4} /></mesh>)}
+    <Cyl p={[X + 0.9, 2.0, 0.5]} a={[0.035, 0.035, 4]} c="#8E979E" m={0.85} r={0.4} />
+    <Box p={[X + 0.97, 2.1, -1.4]} s={[0.1, 0.5, 0.4]} c="#6A7A70" m={0.5} />
+    <Contact p={[X, 0, -3.2]} w={1.6} d={1.6} />
+    <Motes t={t} c={[X, 2, -0.5]} size={[1.8, 3, 5]} n={90} col="#FFD27A" />
+  </group>;
+};

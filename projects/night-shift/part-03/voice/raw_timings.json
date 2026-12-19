@@ -1,0 +1,93 @@
+[
+  {
+    "i": 0,
+    "speaker": "Ryan",
+    "text": "We were happy. Weird, broken, half-dead happy.",
+    "start": 0.0,
+    "end": 5.44
+  },
+  {
+    "i": 1,
+    "speaker": "Ryan",
+    "text": "She cooked dinner with my hands, and burned it every single time.",
+    "start": 5.56,
+    "end": 10.52
+  },
+  {
+    "i": 2,
+    "speaker": "Ryan",
+    "text": "She left lipstick drawings on the mirror. A heart. A crooked cat. A really bad portrait of me.",
+    "start": 10.64,
+    "end": 18.72
+  },
+  {
+    "i": 3,
+    "speaker": "Serena",
+    "text": "La la la... oh no, that was terrible. Don't laugh. Goodnight, Aarav.",
+    "start": 18.84,
+    "end": 27.32
+  },
+  {
+    "i": 4,
+    "speaker": "Ryan",
+    "text": "I grew marigolds on the balcony and left them where she'd find them. She left me letters, in my own handwriting.",
+    "start": 27.44,
+    "end": 37.84
+  },
+  {
+    "i": 5,
+    "speaker": "Ryan",
+    "text": "At night, in her body, the hunger tried to eat me from the inside. So I recited her voice memos. Over and over, until it passed.",
+    "start": 37.96,
+    "end": 53.56
+  },
+  {
+    "i": 6,
+    "speaker": "Ryan",
+    "text": "But the hum was getting clearer. And under it, one voice, counting.",
+    "start": 53.68,
+    "end": 63.2
+  },
+  {
+    "i": 7,
+    "speaker": "Uncle_Fu",
+    "text": "Forty-one. Forty-two.",
+    "start": 63.32,
+    "end": 64.76
+  },
+  {
+    "i": 8,
+    "speaker": "Ryan",
+    "text": "Then one morning, I woke up with mud on my shoes, and scratches on my arms. And I never left the flat.",
+    "start": 64.88,
+    "end": 72.88
+  },
+  {
+    "i": 9,
+    "speaker": "Ryan",
+    "text": "The mud led out the door. So I followed it. Down the stairs, through the lane, past the shuttered shops.",
+    "start": 73.0,
+    "end": 83.48
+  },
+  {
+    "i": 10,
+    "speaker": "Ryan",
+    "text": "Until my phone buzzed. A new video.",
+    "start": 83.6,
+    "end": 87.68
+  },
+  {
+    "i": 11,
+    "speaker": "Serena",
+    "text": "Aarav, I'm sorry I went out. But listen. There are others like us.",
+    "start": 87.8,
+    "end": 93.96
+  },
+  {
+    "i": 12,
+    "speaker": "Ryan",
+    "text": "So tell me. Option one: I go and find them. Option two: I lock the door and pretend I never saw this. Which one would you choose?",
+    "start": 94.08,
+    "end": 108.0
+  }
+]

@@ -1,0 +1,12 @@
+﻿node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+out/
+**/public/song.wav
+src_audio/
+tts/qwen/model/
+tts/kokoro/*.onnx
+tts/kokoro/*.bin
+.env

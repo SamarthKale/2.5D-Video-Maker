@@ -1,0 +1,67 @@
+[
+ {
+  "speaker": "Ryan",
+  "instruct": "Warm, wry, fond, a soft smile in the voice, medium pace",
+  "text": "We were happy. Weird, broken, half-dead happy."
+ },
+ {
+  "speaker": "Ryan",
+  "instruct": "Amused, affectionate, quick and playful",
+  "text": "She cooked dinner with my hands, and burned it every single time."
+ },
+ {
+  "speaker": "Ryan",
+  "instruct": "Fond, teasing, brisk",
+  "text": "She left lipstick drawings on the mirror. A heart. A crooked cat. A really bad portrait of me."
+ },
+ {
+  "speaker": "Serena",
+  "instruct": "Giggling and embarrassed, humming a few notes badly off key then laughing, warm and sleepy, close to the microphone",
+  "text": "La la la... oh no, that was terrible. Don't laugh. Goodnight, Aarav."
+ },
+ {
+  "speaker": "Ryan",
+  "instruct": "Tender, quieter, reflective, smiling a little",
+  "text": "I grew marigolds on the balcony and left them where she'd find them. She left me letters, in my own handwriting."
+ },
+ {
+  "speaker": "Ryan",
+  "instruct": "Low, tense and controlled, steady, like holding on",
+  "text": "At night, in her body, the hunger tried to eat me from the inside. So I recited her voice memos. Over and over, until it passed."
+ },
+ {
+  "speaker": "Ryan",
+  "instruct": "Hushed, uneasy, slow, creeping dread",
+  "text": "But the hum was getting clearer. And under it, one voice, counting."
+ },
+ {
+  "speaker": "Uncle_Fu",
+  "instruct": "Flat, hollow, slow, whispering in a dead monotone like a lost voice on a radio",
+  "text": "Forty-one. Forty-two."
+ },
+ {
+  "speaker": "Ryan",
+  "instruct": "Sharp, alarmed, rising, urgent",
+  "text": "Then one morning, I woke up with mud on my shoes, and scratches on my arms. And I never left the flat."
+ },
+ {
+  "speaker": "Ryan",
+  "instruct": "Fast, determined, breathless, an adventurous chase",
+  "text": "The mud led out the door. So I followed it. Down the stairs, through the lane, past the shuttered shops."
+ },
+ {
+  "speaker": "Ryan",
+  "instruct": "Quiet, shaken, stopping short",
+  "text": "Until my phone buzzed. A new video."
+ },
+ {
+  "speaker": "Serena",
+  "instruct": "Out of breath and urgent, running, frightened but hopeful, low and rushed",
+  "text": "Aarav, I'm sorry I went out. But listen. There are others like us."
+ },
+ {
+  "speaker": "Ryan",
+  "instruct": "Direct, tense, slow, speaking straight to the viewer, the last sentence is a real question",
+  "text": "So tell me. Option one: I go and find them. Option two: I lock the door and pretend I never saw this. Which one would you choose?"
+ }
+]

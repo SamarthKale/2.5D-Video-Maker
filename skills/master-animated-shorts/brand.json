@@ -1,0 +1,32 @@
+{
+  "voice": {
+    "provider": "other: Qwen3-TTS 1.7B CustomVoice, local and free (no ElevenLabs, no API key)",
+    "voice_name": "Ryan",
+    "voice_id": "Ryan",
+    "model": "Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "accent": "American",
+    "persona": "young adult male, warm and conversational, like telling a friend something wild",
+    "language": "English",
+    "commercial_use_confirmed": true,
+    "dialogue": {
+      "narrator": "Ryan",
+      "character_a": "Aiden",
+      "character_b": "Serena",
+      "other_speakers": [
+        "Vivian",
+        "Uncle_Fu",
+        "Dylan",
+        "Eric",
+        "Ono_Anna",
+        "Sohee"
+      ]
+    },
+    "how_to_generate": "C:\\2.5D-Video-Maker\\tts\\qwen\\venv\\Scripts\\python.exe C:\\2.5D-Video-Maker\\tts\\qwen\\say.py <lines.json> <out.wav> [line numbers to redo]",
+    "notes": "lines.json is a list of {\"speaker\", \"instruct\", \"text\", \"pause\"}, one entry per line in playing order. Put the emotional direction in \"instruct\" as plain English and keep [bracketed] tags out of \"text\". The script writes out.wav, per-line takes and out_timings.json (line start/end). For word timings and transcript checks use faster-whisper (word_timestamps=True), passing audio decoded by ffmpeg as a float32 array, because passing a file path fails with the installed PyAV. Takes vary between runs: re-take any line that sounds wrong or misses a word.",
+    "draft": {
+      "model": "Kokoro-82M (full quality), fast, for timing tests only unless the owner asks for it",
+      "voice_id": "am_michael",
+      "how_to_generate": "C:\\2.5D-Video-Maker\\tts\\kokoro\\venv\\Scripts\\python.exe C:\\2.5D-Video-Maker\\tts\\kokoro\\say.py <text-or-script.txt> <out.wav> <voice_id> <speed>"
+    }
+  }
+}

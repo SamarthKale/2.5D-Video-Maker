@@ -1,0 +1,22 @@
+{
+  "libraries": [
+    {
+      "name": "mixkit",
+      "path": "C:\\2.5D-Video-Maker\\sfx_library\\mixkit",
+      "tier": "main"
+    },
+    {
+      "name": "horror",
+      "path": "C:/2.5D-Video-Maker/sfx_library/horror/oga_hits",
+      "tier": "main"
+    }
+  ],
+  "uisfx": {
+    "path": "vendor/node_modules/uisfx",
+    "default_pack": "studio"
+  },
+  "skip_dir_names": [
+    "_mister horse previews"
+  ],
+  "index_path": "library_index.json"
+}

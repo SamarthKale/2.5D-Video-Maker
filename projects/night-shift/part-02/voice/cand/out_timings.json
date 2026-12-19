@@ -1,0 +1,44 @@
+[
+  {
+    "i": 0,
+    "speaker": "Ryan",
+    "text": "Don't panic. I made chai. You snore, even when I'm the one sleeping.",
+    "start": 0.0,
+    "end": 6.96
+  },
+  {
+    "i": 1,
+    "speaker": "Ryan",
+    "text": "Don't panic. I made chai tea. You snore, even when I'm the one sleeping.",
+    "start": 7.08,
+    "end": 15.16
+  },
+  {
+    "i": 2,
+    "speaker": "Ryan",
+    "text": "Don't panic. I made chye. You snore, even when I'm the one sleeping.",
+    "start": 15.28,
+    "end": 28.32
+  },
+  {
+    "i": 3,
+    "speaker": "Ryan",
+    "text": "Don't panic. I made tea. You snore, even when I'm the one sleeping.",
+    "start": 28.44,
+    "end": 36.6
+  },
+  {
+    "i": 4,
+    "speaker": "Ryan",
+    "text": "Don't panic. I made chaay. You snore, even when I'm the one sleeping.",
+    "start": 36.72,
+    "end": 48.88
+  },
+  {
+    "i": 5,
+    "speaker": "Ryan",
+    "text": "Don't panic. I made, chai. You snore, even when I'm the one sleeping.",
+    "start": 49.0,
+    "end": 56.92
+  }
+]

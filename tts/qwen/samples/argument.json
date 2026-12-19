@@ -1,0 +1,38 @@
+[
+  {
+    "speaker": "Ryan",
+    "instruct": "Confident storyteller, talking fast, like telling a friend something wild",
+    "text": "Two engineers spent nine hours arguing over a door that opened the wrong way.",
+    "pause": 0.2
+  },
+  {
+    "speaker": "Aiden",
+    "instruct": "Angry and exasperated, raising his voice",
+    "text": "It opens INWARD, Maya! Who builds a fire door that opens inward?",
+    "pause": 0.12
+  },
+  {
+    "speaker": "Serena",
+    "instruct": "Sarcastic and dry, completely unbothered",
+    "text": "Someone who has met you, Daniel, and would like you to stay inside.",
+    "pause": 0.12
+  },
+  {
+    "speaker": "Aiden",
+    "instruct": "Mocking, holding back a laugh",
+    "text": "Oh, brilliant. Put that on the safety report.",
+    "pause": 0.12
+  },
+  {
+    "speaker": "Serena",
+    "instruct": "Calm, quiet, smug",
+    "text": "I already did. Page four.",
+    "pause": 0.12
+  },
+  {
+    "speaker": "Ryan",
+    "instruct": "Low, serious voice, slower",
+    "text": "But that night, the wind hit ninety miles an hour. And it was the only door in town still standing.",
+    "pause": 0.12
+  }
+]

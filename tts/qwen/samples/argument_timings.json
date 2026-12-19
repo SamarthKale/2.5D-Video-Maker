@@ -1,0 +1,44 @@
+[
+  {
+    "i": 0,
+    "speaker": "Ryan",
+    "text": "Two engineers spent nine hours arguing over a door that opened the wrong way.",
+    "start": 0.0,
+    "end": 4.4
+  },
+  {
+    "i": 1,
+    "speaker": "Aiden",
+    "text": "It opens INWARD, Maya! Who builds a fire door that opens inward?",
+    "start": 4.6,
+    "end": 8.84
+  },
+  {
+    "i": 2,
+    "speaker": "Serena",
+    "text": "Someone who has met you, Daniel, and would like you to stay inside.",
+    "start": 8.96,
+    "end": 13.44
+  },
+  {
+    "i": 3,
+    "speaker": "Aiden",
+    "text": "Oh, brilliant. Put that on the safety report.",
+    "start": 13.56,
+    "end": 16.36
+  },
+  {
+    "i": 4,
+    "speaker": "Serena",
+    "text": "I already did. Page four.",
+    "start": 16.48,
+    "end": 18.88
+  },
+  {
+    "i": 5,
+    "speaker": "Ryan",
+    "text": "But that night, the wind hit ninety miles an hour. And it was the only door in town still standing.",
+    "start": 19.0,
+    "end": 28.04
+  }
+]

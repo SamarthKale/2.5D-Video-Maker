@@ -1,0 +1,32 @@
+[
+ {
+  "speaker": "Ryan",
+  "instruct": "Sharp, alarmed, rising, urgent",
+  "text": "Then one morning, I woke up with mud on my shoes, and scratches on my arms. And I never left the flat."
+ },
+ {
+  "speaker": "Ryan",
+  "instruct": "Sharp, alarmed, rising, urgent",
+  "text": "One morning, I woke up with mud on my shoes, and scratches on my arms. I never left the flat."
+ },
+ {
+  "speaker": "Ryan",
+  "instruct": "Sharp, alarmed, urgent, clearly spoken",
+  "text": "Then one morning, I woke up with mud on my shoes, and scratches on my arms. And I never left the flat."
+ },
+ {
+  "speaker": "Serena",
+  "instruct": "Out of breath and urgent, running, frightened but hopeful, low and rushed",
+  "text": "Aarav, I'm sorry I went out. But listen. There are others like us."
+ },
+ {
+  "speaker": "Serena",
+  "instruct": "Out of breath and urgent, running, frightened but hopeful, low and rushed",
+  "text": "Aarav! I'm sorry I went out. But listen. There are others like us."
+ },
+ {
+  "speaker": "Serena",
+  "instruct": "Out of breath and urgent, running, frightened but hopeful, low and rushed",
+  "text": "Aarav, I am sorry I went out. But listen, there are others like us."
+ }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "i": 0,
+    "speaker": "Ryan",
+    "text": "Then one morning, I woke up with mud on my shoes, and scratches on my arms. And I never left the flat.",
+    "start": 0.0,
+    "end": 10.24
+  },
+  {
+    "i": 1,
+    "speaker": "Ryan",
+    "text": "One morning, I woke up with mud on my shoes, and scratches on my arms. I never left the flat.",
+    "start": 10.36,
+    "end": 17.96
+  },
+  {
+    "i": 2,
+    "speaker": "Ryan",
+    "text": "Then one morning, I woke up with mud on my shoes, and scratches on my arms. And I never left the flat.",
+    "start": 18.08,
+    "end": 26.24
+  },
+  {
+    "i": 3,
+    "speaker": "Serena",
+    "text": "Aarav, I'm sorry I went out. But listen. There are others like us.",
+    "start": 26.36,
+    "end": 31.96
+  },
+  {
+    "i": 4,
+    "speaker": "Serena",
+    "text": "Aarav! I'm sorry I went out. But listen. There are others like us.",
+    "start": 32.08,
+    "end": 38.24
+  },
+  {
+    "i": 5,
+    "speaker": "Serena",
+    "text": "Aarav, I am sorry I went out. But listen, there are others like us.",
+    "start": 38.36,
+    "end": 45.8
+  }
+]
